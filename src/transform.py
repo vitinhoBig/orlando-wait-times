@@ -2,7 +2,7 @@
 import json
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 PARK_TZ = ZoneInfo("America/New_York")
@@ -44,6 +44,28 @@ class HistoryBatch:
     entities: list
     states: list
     skipped_openings: int
+
+
+@dataclass(frozen=True)
+class LiveState:
+    """What one poll reported for one entity."""
+
+    entity_id: str
+    collected_at: datetime
+    last_updated: datetime | None
+    status: str | None
+    standby_wait_min: int | None
+    single_rider_wait_min: int | None
+    paid_standby_wait_min: int | None
+    queue: dict | None
+    showtimes: list | None
+    operating_hours: list | None
+
+
+@dataclass(frozen=True)
+class LiveBatch:
+    entities: list
+    states: list
 
 
 def parse_utc(value):
@@ -177,3 +199,28 @@ def transform_history(content):
             for event in record.get("history") or []:
                 _add_history_state(states, _history_state(entity.entity_id, event, "event"))
     return HistoryBatch(list(entities.values()), list(states.values()), skipped)
+
+
+def transform_live(content, collected_at):
+    """Rows from one /live response. forecast is not loaded; the raw file keeps it."""
+    if collected_at.utcoffset() != timedelta(0):
+        raise ValueError(f"collected_at must be UTC, got {collected_at!r}")
+    entities = {}
+    states = {}
+    with _reading():
+        body = json.loads(content)
+        park_id = _text(body, "id")
+        for record in body["liveData"]:
+            entity = _entity(record, park_id, collected_at)
+            updated = record.get("lastUpdated")
+            state = LiveState(
+                entity_id=entity.entity_id,
+                collected_at=collected_at,
+                last_updated=parse_utc(updated) if updated is not None else None,
+                operating_hours=_utc_times(record.get("operatingHours")),
+                **_state_fields(record),
+            )
+            if states.setdefault(entity.entity_id, state) != state:
+                raise TransformError(f"two different records for {entity.entity_id}")
+            entities[entity.entity_id] = entity
+    return LiveBatch(list(entities.values()), list(states.values()))

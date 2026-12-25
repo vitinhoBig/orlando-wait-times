@@ -1,10 +1,10 @@
 """Transform tests. Every response here is invented; nothing is copied from data/."""
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from src.transform import TransformError, transform_history
+from src.transform import TransformError, transform_history, transform_live
 
 PARK = "00000000-0000-0000-0000-00000000000a"
 RIDE = "00000000-0000-0000-0000-000000000001"
@@ -241,3 +241,97 @@ def test_bad_content_raises_transform_error(content):
 def test_non_integer_wait_is_rejected(wait):
     with pytest.raises(TransformError):
         states(event(queue={"STANDBY": {"waitTime": wait}}))
+
+
+COLLECTED = utc(2026, 12, 20, 17, 5)
+
+
+def live_entry(**fields):
+    record = {
+        "id": RIDE,
+        "name": "Test Coaster",
+        "entityType": "ATTRACTION",
+        "status": "OPERATING",
+        "queue": {"STANDBY": {"waitTime": 30}},
+        "lastUpdated": "2026-12-20T17:00:50.861Z",
+    }
+    record.update(fields)
+    return record
+
+
+def live_response(*entries):
+    return json.dumps({"id": PARK, "liveData": list(entries)}).encode()
+
+
+def test_live_entry_maps_to_columns():
+    hours = [
+        {
+            "type": "Operating",
+            "startTime": "2026-12-20T09:00:00-05:00",
+            "endTime": "2026-12-20T22:00:00-05:00",
+        }
+    ]
+    content = live_response(live_entry(operatingHours=hours, forecast=[{"waitTime": 5}]))
+
+    batch = transform_live(content, COLLECTED)
+
+    [state] = batch.states
+    assert state.entity_id == RIDE
+    assert state.collected_at == COLLECTED
+    assert state.last_updated == utc(2026, 12, 20, 17, 0, 50, 861000)
+    assert state.status == "OPERATING"
+    assert state.standby_wait_min == 30
+    assert state.operating_hours == [
+        {
+            "type": "Operating",
+            "startTime": "2026-12-20T14:00:00Z",
+            "endTime": "2026-12-21T03:00:00Z",
+        }
+    ]
+    [ride] = batch.entities
+    assert (ride.park_id, ride.seen_at) == (PARK, COLLECTED)
+
+
+def test_live_entry_without_queue_has_no_waits():
+    entry = live_entry()
+    del entry["queue"]
+
+    [state] = transform_live(live_response(entry), COLLECTED).states
+
+    assert state.queue is None
+    assert state.standby_wait_min is None
+    assert state.status == "OPERATING"
+
+
+@pytest.mark.parametrize(
+    "collected_at",
+    [
+        datetime(2026, 12, 20, 17, 5),
+        datetime(2026, 12, 20, 12, 5, tzinfo=timezone(timedelta(hours=-5))),
+    ],
+)
+def test_live_requires_utc_collected_at(collected_at):
+    with pytest.raises(ValueError):
+        transform_live(live_response(live_entry()), collected_at)
+
+
+def test_live_identical_duplicates_collapse():
+    content = live_response(live_entry(), live_entry())
+
+    assert len(transform_live(content, COLLECTED).states) == 1
+
+
+def test_live_conflicting_duplicate_is_rejected():
+    content = live_response(live_entry(), live_entry(status="DOWN"))
+
+    with pytest.raises(TransformError, match=RIDE):
+        transform_live(content, COLLECTED)
+
+
+@pytest.mark.parametrize(
+    "content",
+    [b"not json", b'{"id": "x"}', live_response({"id": RIDE})],
+)
+def test_live_bad_content_raises_transform_error(content):
+    with pytest.raises(TransformError):
+        transform_live(content, COLLECTED)
