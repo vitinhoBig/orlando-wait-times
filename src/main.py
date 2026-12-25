@@ -10,17 +10,12 @@ logger = logging.getLogger(__name__)
 
 
 def main():
-    #   Read DATABASE_URL from the environment.
-    #   If it is missing, log an error and exit with sys.exit(1).
-    #   Never log the URL itself: it contains the password.
+    # Never log the URL itself: it contains the password.
     url = os.environ.get("DATABASE_URL")
     if not url:
         logger.error("DATABASE_URL environment variable is missing.")
         sys.exit(1)
 
-    #   Connect and log two things:
-    #   - the result of "SELECT version()"
-    #   - the result of "SHOW timezone"
     try:
         with psycopg.connect(url) as conn:
             version = conn.execute("SELECT version();").fetchone()[0]

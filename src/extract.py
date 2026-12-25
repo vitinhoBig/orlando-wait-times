@@ -57,11 +57,6 @@ def fetch_live(park_id, session, sleep=time.sleep):
                     content=response.content,
                     attempts=attempt,
                 )
-            #   Handle a non-200 response, following the table above:
-            #   - 429: wait = _retry_after_seconds(response) or 2 ** attempt
-            #   - 500-599: wait = 2 ** attempt
-            #   - anything else: raise FetchError (include park_id and status code)
-            #   Then log a warning with park_id, attempt, status code and wait.
             if response.status_code == 429:
                 wait = _retry_after_seconds(response) or 2 ** attempt
             elif 500 <= response.status_code <= 599:
@@ -69,7 +64,6 @@ def fetch_live(park_id, session, sleep=time.sleep):
             else:
                 raise FetchError(f"park {park_id}: unexpected status code {response.status_code}")
 
-            
             logger.warning(
                 "park %s attempt %d: HTTP %d, retrying in %ds",
                 park_id, attempt, response.status_code, wait,

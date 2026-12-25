@@ -8,10 +8,11 @@ Read `docs/product-spec.md` before planning any feature.
 
 ## Language
 
-Talk to Victor in English. Code, commits, PRs and docs are in English too.
+Code, commits, PRs and docs are in English.
 
 ## Commands
 
+- Activate the venv first: `source venv/bin/activate`
 - Tests: `python -m pytest -v` (never bare `pytest`)
 - Database: `docker compose up -d db` (Postgres 18 on `127.0.0.1:5434`)
 - App container: `docker compose run --rm app`
@@ -27,21 +28,6 @@ The machine is a Mac: use BSD-compatible flags (`sed -i ''`, `cat -e`).
 3. Write tests with the code. Run them and show the output before saying it is done.
 4. Stage files by name, never `git add .`.
 5. After pushing: `sleep 15; gh pr checks --watch`, then `gh pr merge --squash --delete-branch`.
-6. End each PR with a short "How it works" for Victor: 3 to 5 bullets he could repeat in an
-   interview, plus the one decision most likely to be questioned.
-
-## Model
-
-Default: Sonnet 5.6 on high effort. Suggest Opus 5.6 only when it is really necessary:
-
-- the same bug or failing test survives two real attempts;
-- a design choice that is expensive to reverse and has no clear best option (for example a data
-  model that later phases depend on, or deploy security);
-- a change that cuts across most of the codebase.
-
-In those cases, say so in one line with the reason before going on, and wait. Victor switches
-the model himself. When the hard part is done, tell him to switch back to Sonnet. Otherwise do
-not bring up models.
 
 ## Architecture rules
 
