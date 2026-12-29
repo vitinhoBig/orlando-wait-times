@@ -1,0 +1,29 @@
+# Attractions that are not rides, per park id. The API has no attractionType, so this list
+# is kept by hand: add new ones (for example each Halloween season's haunted houses).
+parks:
+  # SeaWorld Orlando
+  27d64dee-d85e-48dc-ad6d-8077445cd946:
+    - id: 349f10e3-e570-4c82-a669-47d6f77fc1c8
+      name: The Dark Net
+      why: Howl-O-Scream 2026 haunted house
+    - id: e9582181-c7eb-42f1-9903-1a3eaa5cb669
+      name: Everything Must Stay
+      why: Howl-O-Scream 2026 haunted house
+    - id: 8298dbc6-1d2c-4190-b6ea-26abad7a4d34
+      name: "RETURNING! The Rave Yard"
+      why: Howl-O-Scream 2026 haunted house
+    - id: 4a1d892d-4866-4fda-bfc8-9465d292a25a
+      name: The Crawl Space
+      why: Howl-O-Scream 2026 haunted house
+    - id: 9fafa9ff-536e-4d0e-9ecc-06b52151def0
+      name: "I Know What You Did Last Summer: The Final Catch"
+      why: Howl-O-Scream 2026 haunted house
+    - id: 826ad2bb-30c0-47f9-b0a3-b72c9a217caa
+      name: Rosita's Harmony Hills
+      why: playground
+    - id: 81f82e0a-c26b-4ecb-963f-750e33a780ad
+      name: Rubber Duckie Water Works
+      why: water play area
+    - id: 9f2887ee-aa9c-4ef3-8486-5e1982e99877
+      name: Waterfront Water Works
+      why: water play area
