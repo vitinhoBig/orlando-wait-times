@@ -76,3 +76,9 @@ def test_gives_up_after_max_attempts():
         fetch_live(PARK, session, sleep)
     assert session.calls == 3
     assert sleep.waits == [2, 4]
+
+def test_max_attempts_one_does_not_retry_or_sleep():
+    session, sleep = FakeSession([FakeResponse(500)]), SleepRecorder()
+    with pytest.raises(FetchError):
+        fetch_live(PARK, session, sleep, max_attempts=1)
+    assert session.calls == 1 and sleep.waits == []
