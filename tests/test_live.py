@@ -93,7 +93,7 @@ class Fetch:
 
 def test_cached_for_60_seconds():
     clock, fetch = Clock(), Fetch()
-    cache = LiveCache(fetch, clock=clock)
+    cache = LiveCache(fetch, clock=clock, wall=Clock())
     assert cache.get() == ("snapshot 1", 0)
     clock.now = 59
     assert cache.get() == ("snapshot 1", 59)
@@ -103,7 +103,7 @@ def test_cached_for_60_seconds():
 
 def test_failed_refresh_serves_last_good_with_its_true_age_and_waits_to_retry():
     clock, fetch = Clock(), Fetch()
-    cache = LiveCache(fetch, clock=clock)
+    cache = LiveCache(fetch, clock=clock, wall=Clock())
     cache.get()
     fetch.fail, clock.now = True, 1000
     assert cache.get() == ("snapshot 1", 1000)
@@ -115,7 +115,7 @@ def test_failed_refresh_serves_last_good_with_its_true_age_and_waits_to_retry():
 def test_nothing_fetched_yet_raises_and_waits_to_retry():
     fetch = Fetch()
     fetch.fail = True
-    cache = LiveCache(fetch, clock=Clock())
+    cache = LiveCache(fetch, clock=Clock(), wall=Clock())
     for _ in range(2):
         with pytest.raises(LiveUnavailable):
             cache.get()
@@ -136,3 +136,14 @@ def test_concurrent_requests_make_one_upstream_call():
     for thread in threads:
         thread.join()
     assert fetch.calls == 1
+
+
+def test_time_asleep_counts_towards_the_age_and_the_ttl():
+    # On a Mac the monotonic clock stops during sleep; only the wall clock moves.
+    clock, wall, fetch = Clock(), Clock(), Fetch()
+    cache = LiveCache(fetch, clock=clock, wall=wall)
+    cache.get()
+    fetch.fail = True
+    clock.now, wall.now = 20, 3 * 3600
+    assert cache.get() == ("snapshot 1", 3 * 3600)
+    assert fetch.calls == 2

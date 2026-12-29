@@ -65,10 +65,11 @@ def build_snapshot(content, collected_at, excluded_ids=frozenset()):
 class LiveCache:
     """Keeps the last good snapshot and tries upstream at most once per TTL."""
 
-    def __init__(self, fetch, ttl_seconds=60, clock=time.monotonic):
+    def __init__(self, fetch, ttl_seconds=60, clock=time.monotonic, wall=time.time):
         self._fetch = fetch
         self._ttl = ttl_seconds
         self._clock = clock
+        self._wall = wall
         self._lock = threading.Lock()
         self._snapshot = None
         self._fetched_at = None
@@ -77,11 +78,20 @@ class LiveCache:
     def get(self):
         """(snapshot, seconds since it was fetched). A failed refresh keeps the old one."""
         with self._lock:
-            if self._attempted_at is None or self._clock() - self._attempted_at >= self._ttl:
+            if self._attempted_at is None or self._since(self._attempted_at) >= self._ttl:
                 self._refresh()
             if self._snapshot is None:
                 raise LiveUnavailable("no successful fetch yet")
-            return self._snapshot, self._clock() - self._fetched_at
+            return self._snapshot, self._since(self._fetched_at)
+
+    def _now(self):
+        return self._clock(), self._wall()
+
+    def _since(self, stamp):
+        """Seconds since stamp. The monotonic clock stops while a Mac sleeps and the wall
+        clock can be set back, so the larger of the two is used."""
+        monotonic, wall = stamp
+        return max(self._clock() - monotonic, self._wall() - wall)
 
     def _refresh(self):
         try:
@@ -89,6 +99,6 @@ class LiveCache:
         except (FetchError, TransformError, requests.RequestException):
             logger.exception("could not refresh live waits")
         else:
-            self._snapshot, self._fetched_at = snapshot, self._clock()
+            self._snapshot, self._fetched_at = snapshot, self._now()
         finally:
-            self._attempted_at = self._clock()
+            self._attempted_at = self._now()
