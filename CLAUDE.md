@@ -17,7 +17,9 @@ Code, commits, PRs and docs are in English.
 - With load tests (database up, `.env` sourced): `TEST_DATABASE_URL="postgresql://orlando:$POSTGRES_PASSWORD@127.0.0.1:5434/orlando_waits_test" python -m pytest -v -rs`
 - Database: `docker compose up -d db` (Postgres 18 on `127.0.0.1:5434`)
 - App container: `docker compose run --rm app`
-- History sync (weekly): `set -a; source .env; set +a; python scripts/backfill_history.py`
+- History sync (weekly): `set -a; source .env; set +a; python scripts/backfill_history.py`,
+  then load
+- Load raw files into Postgres: `docker compose run --rm --build app python -m src.load_main`
 - Check compose without printing secrets: `docker compose config -q`
 
 The machine is a Mac: use BSD-compatible flags (`sed -i ''`, `cat -e`).
