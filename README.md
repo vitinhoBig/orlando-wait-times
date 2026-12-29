@@ -10,6 +10,33 @@ Continuous collector and forecasting pipeline for theme park wait times in Orlan
 
 Wait times: [Powered by ThemeParks.wiki](https://www.themeparks.wiki/)
 
+## Load the data
+
+The load reads every file under `data/raw_history/` and `data/raw/`. It is safe to re-run: rows
+already in the database are not written again.
+
+```bash
+docker compose run --rm --build app python -m src.load_main
+```
+
+It exits with an error if a file could not be loaded; the log names the file, and the others are
+still loaded.
+
+### Weekly sync
+
+The free history window is 30 days, so run both steps at least once a week. Download first
+(needs `THEMEPARKS_API_KEY` in `.env` and the virtual environment):
+
+```bash
+source venv/bin/activate && set -a && source .env && set +a && python scripts/backfill_history.py
+```
+
+Then load:
+
+```bash
+docker compose run --rm --build app python -m src.load_main
+```
+
 ## Tests
 
 ```bash
