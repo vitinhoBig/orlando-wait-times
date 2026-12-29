@@ -1,10 +1,14 @@
 import json
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
 import yaml
 
-from src.live import build_snapshot, load_excluded_ids
+from src.extract import FetchError
+from src.live import LiveCache, LiveUnavailable, build_snapshot, load_excluded_ids
 
 PARK = "27d64dee-d85e-48dc-ad6d-8077445cd946"
 NOW = datetime(2026, 12, 29, 15, 0, tzinfo=timezone.utc)
@@ -67,3 +71,68 @@ def test_seaworld_list_excludes_non_rides_only():
 
 def test_park_without_a_list_excludes_nothing():
     assert load_excluded_ids(NOT_RIDES, "another-park") == frozenset()
+
+
+class Clock:
+    now = 0.0
+
+    def __call__(self):
+        return self.now
+
+
+class Fetch:
+    def __init__(self):
+        self.calls, self.fail = 0, False
+
+    def __call__(self):
+        self.calls += 1
+        if self.fail:
+            raise FetchError("down")
+        return f"snapshot {self.calls}"
+
+
+def test_cached_for_60_seconds():
+    clock, fetch = Clock(), Fetch()
+    cache = LiveCache(fetch, clock=clock)
+    assert cache.get() == ("snapshot 1", 0)
+    clock.now = 59
+    assert cache.get() == ("snapshot 1", 59)
+    clock.now = 60
+    assert cache.get() == ("snapshot 2", 0)
+
+
+def test_failed_refresh_serves_last_good_with_its_true_age_and_waits_to_retry():
+    clock, fetch = Clock(), Fetch()
+    cache = LiveCache(fetch, clock=clock)
+    cache.get()
+    fetch.fail, clock.now = True, 1000
+    assert cache.get() == ("snapshot 1", 1000)
+    clock.now = 1059
+    cache.get()
+    assert fetch.calls == 2
+
+
+def test_nothing_fetched_yet_raises_and_waits_to_retry():
+    fetch = Fetch()
+    fetch.fail = True
+    cache = LiveCache(fetch, clock=Clock())
+    for _ in range(2):
+        with pytest.raises(LiveUnavailable):
+            cache.get()
+    assert fetch.calls == 1
+
+
+def test_concurrent_requests_make_one_upstream_call():
+    fetch = Fetch()
+
+    def slow():
+        time.sleep(0.05)
+        return fetch()
+
+    cache = LiveCache(slow)
+    threads = [threading.Thread(target=cache.get) for _ in range(10)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert fetch.calls == 1

@@ -1,11 +1,22 @@
 """Live waits for the web app: turn one /live response into the list of rides."""
+import logging
+import threading
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+import requests
 import yaml
 
-from src.transform import transform_live
+from src.extract import FetchError
+from src.transform import TransformError, transform_live
+
+logger = logging.getLogger(__name__)
+
+
+class LiveUnavailable(Exception):
+    """Raised when no fetch has succeeded yet."""
 
 
 @dataclass(frozen=True)
@@ -49,3 +60,35 @@ def build_snapshot(content, collected_at, excluded_ids=frozenset()):
         )
     rides.sort(key=lambda ride: (ride.status != "OPERATING", ride.name.casefold()))
     return Snapshot(checked_at=collected_at, rides=tuple(rides))
+
+
+class LiveCache:
+    """Keeps the last good snapshot and tries upstream at most once per TTL."""
+
+    def __init__(self, fetch, ttl_seconds=60, clock=time.monotonic):
+        self._fetch = fetch
+        self._ttl = ttl_seconds
+        self._clock = clock
+        self._lock = threading.Lock()
+        self._snapshot = None
+        self._fetched_at = None
+        self._attempted_at = None
+
+    def get(self):
+        """(snapshot, seconds since it was fetched). A failed refresh keeps the old one."""
+        with self._lock:
+            if self._attempted_at is None or self._clock() - self._attempted_at >= self._ttl:
+                self._refresh()
+            if self._snapshot is None:
+                raise LiveUnavailable("no successful fetch yet")
+            return self._snapshot, self._clock() - self._fetched_at
+
+    def _refresh(self):
+        try:
+            snapshot = self._fetch()
+        except (FetchError, TransformError, requests.RequestException):
+            logger.exception("could not refresh live waits")
+        else:
+            self._snapshot, self._fetched_at = snapshot, self._clock()
+        finally:
+            self._attempted_at = self._clock()
