@@ -1,0 +1,777 @@
+# SeaWorld Orlando ride requirements: our own summaries of official pages, not copied text.
+# Heights are in inches, as printed. null = no source states such a limit. unknown = not known.
+# Where sources disagree, the stricter height is stored and every value is listed in conflicts.
+# Nothing here is shown until verified_on is filled. Filling a ride's verified_on also needs a
+# seen_on date on each of its official_app and posted_sign sources.
+# To record a sign: {type: posted_sign, ride: <name>, seen_on: <date>, states: {...}}
+park_id: 27d64dee-d85e-48dc-ad6d-8077445cd946
+documents:
+  guide:
+    url: https://seaworld.com/orlando/-/media/commercial/seaworld-orlando/files/pdfs/swo_accessibility_guide_july_2026_english.pdf
+    version: July 2026
+  park_policies:
+    url: https://seaworld.com/orlando/park-info/park-policies/
+web_read_on: 2026-12-30
+park_rules:
+  loose_items:
+    value: must_be_secured
+    source: park_policies
+    where: 'Guest Behavior and Conduct: locker or designated place, a non-rider, or secured in a pocket'
+    verified_on:
+  footwear:
+    value: required
+    source: park_policies
+    where: 'Appropriate Attire & Personal Items: shirts and shoes at all times'
+    verified_on:
+  pregnancy:
+    value: not_allowed
+    source: guide
+    where: p. 11, General Ride Restrictions
+    verified_on:
+  high_blood_pressure:
+    value: not_allowed
+    source: guide
+    where: p. 11, General Ride Restrictions
+    verified_on:
+  heart_condition:
+    value: not_allowed
+    source: guide
+    where: p. 11, General Ride Restrictions
+    verified_on:
+  back_neck_condition:
+    value: not_allowed
+    source: guide
+    where: p. 11, General Ride Restrictions
+    verified_on:
+  motion_sickness:
+    value: not_allowed
+    source: guide
+    where: p. 11, General Ride Restrictions
+    verified_on:
+  other_listed:
+    value:
+      recent_surgery: not_allowed
+    source: guide
+    where: p. 11, General Ride Restrictions
+    verified_on:
+park_notes:
+- id: supervising_companion
+  summary: 14 or older and meets all the requirements of the ride.
+  source: guide
+  where: p. 13, Ride Definitions
+  verified_on:
+- id: height_applies_to_all
+  summary: Height requirements apply to everyone, wheelchair users included.
+  source: guide
+  where: p. 11, Height Requirements
+  verified_on:
+- id: oxygen_tanks
+  summary: Not permitted on any attraction.
+  source: guide
+  where: p. 13, Oxygen Tanks
+  verified_on:
+- id: posted_signs
+  summary: Some rides have their own loose article rules, which the guide does not publish.
+  source: guide
+  where: p. 13, Oxygen Tanks
+  verified_on:
+rides:
+- entity_id: edf2f6f8-2929-46a0-8cbe-008e2068e604
+  name: Abby's Flower Tower
+  min_height_in: null
+  companion_below_in: 42
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: no_restriction_stated
+  other_listed:
+    recent_surgery: not_allowed
+  handheld_infants: not_allowed
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '16'
+    states:
+      min_height_in: null
+      companion_below_in: 42
+  - type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/abbys-flower-tower
+    states:
+      min_height_in: null
+      companion_below_in: 42
+    note: The page also prints a bare 'Minimum Height 42 in' label; not counted beside 'or with a companion'.
+  conflicts: []
+  verified_on:
+- entity_id: 2d362520-d4e5-4c7c-9aa0-757bacc2a780
+  name: Cookie Drop
+  min_height_in: null
+  companion_below_in: 48
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: no_restriction_stated
+  other_listed:
+    recent_surgery: not_allowed
+  handheld_infants: not_allowed
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 16-17
+    states:
+      min_height_in: null
+      companion_below_in: 48
+  - type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/cookie-drop
+    states:
+      min_height_in: null
+      companion_below_in: 48
+    note: The page also prints a bare 'Height Requirement 48 in' label; not counted beside 'or with a
+      companion'.
+  - id: ride_page_accessibility
+    type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/cookie-drop
+    states:
+      min_height_in: null
+      companion_below_in: 42
+    note: The page's Accessibility box, which differs from the text above it.
+  conflicts:
+  - field: companion_below_in
+    values:
+    - source: guide
+      value: 48
+    - source: ride_page
+      value: 48
+    - source: ride_page_accessibility
+      value: 42
+  verified_on:
+- entity_id: 82608ab8-4d17-42d7-85b9-509d79f48da2
+  name: Elmo's Choo Choo Train
+  min_height_in: 36
+  companion_below_in: 42
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: no_restriction_stated
+  other_listed:
+    recent_surgery: not_allowed
+  handheld_infants: not_allowed
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '17'
+    states:
+      min_height_in: null
+      companion_below_in: 36
+  - type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/elmos-choo-choo-train
+    states:
+      min_height_in: null
+      companion_below_in: 36
+    note: The page and the rides list also print a 'Minimum Height 36 in' label.
+  - id: ride_page_accessibility
+    type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/elmos-choo-choo-train
+    states:
+      min_height_in: null
+      companion_below_in: 42
+    note: The page's Accessibility box, which differs from the text above it.
+  - type: official_app
+    ride: Elmo's Choo Choo Train
+    seen_on:
+    states:
+      min_height_in: 36
+  conflicts:
+  - field: min_height_in
+    values:
+    - source: guide
+      value: null
+    - source: ride_page
+      value: null
+    - source: ride_page_accessibility
+      value: null
+    - source: official_app
+      value: 36
+  - field: companion_below_in
+    values:
+    - source: guide
+      value: 36
+    - source: ride_page
+      value: 36
+    - source: ride_page_accessibility
+      value: 42
+  verified_on:
+- entity_id: e3b5dbf4-9424-4831-bb56-d46db73c55b3
+  name: Expedition Odyssey Fire & Ice
+  min_height_in: 39
+  companion_below_in: 48
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    fear_of_heights: not_allowed
+    drugs_or_alcohol: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '18'
+    states:
+      min_height_in: 39
+      companion_below_in: 48
+  - type: ride_page
+    url: https://seaworld.com/orlando/rides/expedition-odyssey-fire-ice
+    states:
+      min_height_in: 39
+  - type: official_app
+    ride: Expedition Odyssey Fire & Ice
+    seen_on:
+    states:
+      min_height_in: 39
+  conflicts: []
+  verified_on:
+- entity_id: 0f9aa0e7-5149-45a1-8b3f-f697c1e7ec56
+  name: Flamingo Paddle Boats
+  min_height_in: null
+  companion_below_in: 56
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+  handheld_infants: not_allowed
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: true
+  sources:
+  - type: guide
+    page: 23-24
+    states:
+      min_height_in: null
+      companion_below_in: 56
+  - type: ride_page
+    url: https://seaworld.com/orlando/rides/paddle-boats
+    states:
+      min_height_in: null
+      companion_below_in: 56
+    note: The page says 'ride with an adult'; the guide says 'supervising companion' (14 or older).
+  conflicts: []
+  verified_on:
+- entity_id: aeebb24f-5032-4695-a821-6d62ed18fcb8
+  name: Ice Breaker
+  min_height_in: 48
+  companion_below_in: 54
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    unusual_sensation: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 18-19
+    states:
+      min_height_in: 48
+      companion_below_in: 54
+  - type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/ice-breaker
+    states:
+      min_height_in: 48
+      companion_below_in: 54
+  - type: official_app
+    ride: Ice Breaker
+    seen_on:
+    states:
+      min_height_in: 48
+      companion_below_in: 54
+  conflicts: []
+  verified_on:
+- entity_id: ee569e12-ecc2-4186-b0dd-460070c9e40c
+  name: Infinity Falls®
+  min_height_in: 42
+  companion_below_in: 48
+  max_height_in: 77
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    severely_impaired_vision: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: true
+  sources:
+  - type: guide
+    page: 19-20
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+      max_height_in: 77
+  - type: ride_page
+    url: https://seaworld.com/orlando/rides/infinity-falls
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+      max_height_in: 77
+  - type: official_app
+    ride: Infinity Falls®
+    seen_on:
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+      max_height_in: 78
+  conflicts:
+  - field: max_height_in
+    values:
+    - source: guide
+      value: 77
+    - source: ride_page
+      value: 77
+    - source: official_app
+      value: 78
+  verified_on:
+- entity_id: 0c03077c-fba3-4718-a8a3-ba23dc21e984
+  name: Journey to Atlantis
+  min_height_in: 42
+  companion_below_in: 48
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    enclosed_spaces: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: true
+  sources:
+  - type: guide
+    page: 20-21
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+  - type: ride_page
+    url: https://seaworld.com/orlando/rides/journey-to-atlantis
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+  - type: official_app
+    ride: Journey to Atlantis
+    seen_on:
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+  conflicts: []
+  verified_on:
+- entity_id: 471452db-4120-45a0-97dc-17b6fab23009
+  name: Kraken®
+  min_height_in: 54
+  companion_below_in: null
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    fear_of_heights: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '21'
+    states:
+      min_height_in: 54
+  - type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/kraken
+    states:
+      min_height_in: 54
+  - type: official_app
+    ride: Kraken®
+    seen_on:
+    states:
+      min_height_in: 54
+  conflicts: []
+  verified_on:
+- entity_id: ac87a612-ca6b-4478-84e3-c3ac12bf34ca
+  name: Mako®
+  min_height_in: 54
+  companion_below_in: null
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    fear_of_heights: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '22'
+    states:
+      min_height_in: 54
+  - type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/mako
+    states:
+      min_height_in: 54
+  - type: official_app
+    ride: Mako®
+    seen_on:
+    states:
+      min_height_in: 54
+  conflicts: []
+  verified_on:
+- entity_id: 2590c5e5-0b2a-491b-9cec-ab4586f270c2
+  name: Manta
+  min_height_in: 54
+  companion_below_in: null
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    fear_of_heights: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 22-23
+    states:
+      min_height_in: 54
+  - type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/manta
+    states:
+      min_height_in: 54
+  - type: official_app
+    ride: Manta
+    seen_on:
+    states:
+      min_height_in: 54
+  conflicts: []
+  verified_on:
+- entity_id: 95cbadb6-3bdc-4e08-abce-dba9856676dc
+  name: Penguin Trek
+  min_height_in: 42
+  companion_below_in: 51
+  max_height_in: 78
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    strobe_effects: not_allowed
+    fear_of_heights: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 24-25
+    states:
+      min_height_in: 42
+      companion_below_in: 51
+      max_height_in: 78
+  - type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/penguin-trek
+    states:
+      min_height_in: 42
+      max_height_in: 78
+  - id: upgrade_text
+    type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/mako
+    states:
+      min_height_in: 42
+      companion_below_in: 48
+    note: Upgrade offer text, repeated on other ride pages.
+  - type: official_app
+    ride: Penguin Trek
+    seen_on:
+    states:
+      min_height_in: 42
+      max_height_in: 78
+  conflicts:
+  - field: companion_below_in
+    values:
+    - source: guide
+      value: 51
+    - source: upgrade_text
+      value: 48
+  verified_on:
+- entity_id: b22de3c6-6c1c-467f-8ae7-b4f1ae3dcd5f
+  name: 'Pipeline: The Surf Coaster'
+  min_height_in: 54
+  companion_below_in: null
+  max_height_in: 78
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    fear_of_heights: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '25'
+    states:
+      min_height_in: 54
+  - type: ride_page
+    url: https://seaworld.com/orlando/roller-coasters/pipeline
+    states:
+      min_height_in: 54
+      max_height_in: 78
+  - type: official_app
+    ride: 'Pipeline: The Surf Coaster'
+    seen_on:
+    states:
+      min_height_in: 54
+      max_height_in: 78
+  conflicts: []
+  verified_on:
+- entity_id: 90dafba8-171d-40eb-a1c6-9ad3db46a08b
+  name: Sky Tower
+  min_height_in: null
+  companion_below_in: 48
+  max_height_in: null
+  pregnancy: no_restriction_stated
+  high_blood_pressure: no_restriction_stated
+  heart_condition: no_restriction_stated
+  back_neck_condition: no_restriction_stated
+  motion_sickness: no_restriction_stated
+  other_listed:
+    fear_of_heights: advised_against
+    enclosed_spaces: advised_against
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 25-26
+    states:
+      min_height_in: null
+      companion_below_in: 48
+  - type: ride_page
+    url: https://seaworld.com/orlando/rides/sky-tower
+    states:
+      min_height_in: null
+      companion_below_in: null
+    note: The page says 'No Limit'. The rides list prints a bare '48 in Min. Height' label; not counted.
+  - type: official_app
+    ride: Sky Tower
+    seen_on:
+    states:
+      companion_below_in: 48
+  conflicts:
+  - field: companion_below_in
+    values:
+    - source: guide
+      value: 48
+    - source: ride_page
+      value: null
+    - source: official_app
+      value: 48
+  verified_on:
+- entity_id: d68f5257-e0fc-4dad-860d-bea80d2c595f
+  name: Slimey's Slider
+  min_height_in: null
+  companion_below_in: 42
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: no_restriction_stated
+  other_listed:
+    recent_surgery: not_allowed
+  handheld_infants: not_allowed
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: '26'
+    states:
+      min_height_in: null
+      companion_below_in: 42
+  - type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/slimeys-slider
+    states:
+      min_height_in: null
+      companion_below_in: 42
+    note: The page also prints a bare 'Minimum Height 42 in' label; not counted beside 'or with a companion'.
+  conflicts: []
+  verified_on:
+- entity_id: b305abf2-ff2a-4f43-9f8f-a6640c35a999
+  name: Sunny Day Carousel
+  min_height_in: null
+  companion_below_in: 42
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: no_restriction_stated
+  other_listed:
+    recent_surgery: not_allowed
+  handheld_infants: bench_only
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 26-27
+    states:
+      min_height_in: null
+      companion_below_in: 42
+  - type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/sunny-day-carousel
+    states:
+      min_height_in: null
+      companion_below_in: 42
+  conflicts: []
+  verified_on:
+- entity_id: 5937e6c0-3018-4341-8af4-9bf71129c362
+  name: Super Grover's Box Car Derby
+  min_height_in: 38
+  companion_below_in: 41
+  max_height_in: null
+  pregnancy: not_allowed
+  high_blood_pressure: not_allowed
+  heart_condition: not_allowed
+  back_neck_condition: not_allowed
+  motion_sickness: not_allowed
+  other_listed:
+    recent_surgery: not_allowed
+    strobe_effects: not_allowed
+    fear_of_heights: not_allowed
+  handheld_infants: no_restriction_stated
+  loose_items: unknown
+  hats: unknown
+  glasses: unknown
+  backpacks: unknown
+  footwear: unknown
+  may_get_wet: unknown
+  sources:
+  - type: guide
+    page: 27-28
+    states:
+      min_height_in: 38
+      companion_below_in: 41
+  - type: ride_page
+    url: https://seaworld.com/orlando/sesame-street/attractions/super-grovers-box-car-derby
+    states:
+      min_height_in: 38
+      companion_below_in: 41
+  - type: official_app
+    ride: Super Grover's Box Car Derby
+    seen_on:
+    states:
+      min_height_in: 38
+  conflicts: []
+  verified_on:

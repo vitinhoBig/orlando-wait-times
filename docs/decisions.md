@@ -52,3 +52,22 @@ changes, the last change was over 15 minutes old. No usable "last checked" time 
 `/live` or `/history`.
 
 **Limit:** this cannot detect a feed that froze at ThemeParks.wiki or at the park.
+
+## 004 — Ride requirements catalogue (2026-12-30)
+
+**Measured:** of SeaWorld's 17 listed rides, 17 have `location` and 0 have `minimumHeight` or
+`mayGetWet` in the API. TRON and Space Mountain at Magic Kingdom returned neither. `attractionType`
+says `RIDE` for playgrounds and water play areas too, so `config/not_rides.yaml` stays.
+
+**Decision:** curate requirements in `data_curated/requirements/<park>.yaml`. Park-wide rules are
+stored once with their own source, never copied into rides. When official sources disagree, the
+stricter height is stored and all values are listed. Unverified records read as unknown.
+
+**Why:** a rule copied into each ride would claim something no page says about that ride. Official
+pages disagree with each other, and the July 2026 guide is not always the stricter one.
+
+**Judgment call:** some ride pages print a bare "Minimum Height" label beside a sentence that
+allows a shorter child with a companion. The label is recorded as a note and not counted.
+
+**Open for phase 5:** ranges such as "between 38 and 41 inches" do not say how to treat a child of
+exactly 41 inches or in between whole inches. The printed number is stored.
