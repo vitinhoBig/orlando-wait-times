@@ -160,7 +160,7 @@ rides:
   verified_on:
 - entity_id: 82608ab8-4d17-42d7-85b9-509d79f48da2
   name: Elmo's Choo Choo Train
-  min_height_in: 36
+  min_height_in: null
   companion_below_in: 42
   max_height_in: null
   pregnancy: not_allowed
@@ -198,20 +198,9 @@ rides:
     note: The page's Accessibility box, which differs from the text above it.
   - type: official_app
     ride: Elmo's Choo Choo Train
-    seen_on:
-    states:
-      min_height_in: 36
+    seen_on: 2026-12-30
+    note: The app shows only a bare 'Height Requirement 36 in' label; not counted.
   conflicts:
-  - field: min_height_in
-    values:
-    - source: guide
-      value: null
-    - source: ride_page
-      value: null
-    - source: ride_page_accessibility
-      value: null
-    - source: official_app
-      value: 36
   - field: companion_below_in
     values:
     - source: guide
