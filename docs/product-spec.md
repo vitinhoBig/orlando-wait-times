@@ -46,9 +46,9 @@ Native iOS or Android apps, accounts, payments, ticket sales, background locatio
 |---|---|---|
 | Waits, status, showtimes | `GET /v1/entity/{park}/live` | Updates about once a minute |
 | Coordinates | `GET /v1/entity/{park}/children` | `location` can be null |
-| Minimum height, may get wet | `GET /v1/entity/{id}` | `minimumHeight` in cm, `mayGetWet`; not on every ride |
+| Height, may get wet | Official pages, curated by hand | The API names `minimumHeight` and `mayGetWet` but returned neither for SeaWorld (2026-12-30) |
 | Park hours and events | `GET /v1/entity/{park}/schedule` | Next 30 days |
-| Health, companion, loose items, footwear | Official park safety guide | Curated by hand, not in the API contract |
+| Health, companion, loose items, footwear | Official guide, policies page, ride pages, guest app, posted signs | Curated by hand, not in the API contract |
 
 Spec: https://api.themeparks.wiki/docs/v1.yaml
 
@@ -58,29 +58,47 @@ gap-free history without a server. The always-on collector can therefore wait fo
 
 ## Ride requirements record
 
-Stored in `data_curated/requirements/<park>.yaml`, one entry per ride, versioned in Git.
-These are our own structured facts, not copied text from the guide.
+Stored in `data_curated/requirements/<park>.yaml`, versioned in Git. These are our own structured
+facts, not copied text. The file holds park-wide rules, park-wide notes and one record per ride.
+`src/requirements.py` checks it and decides what may be shown.
 
 ```yaml
 - entity_id: <ThemeParks.wiki UUID>
   name: <ride name>
-  min_height_cm: <int | null | unknown>
-  companion_below_cm: <int | null | unknown>
-  expectant_mothers: <not_allowed | advised_against | no_restriction_stated | unknown>
-  heart_condition: <not_allowed | advised_against | no_restriction_stated | unknown>
-  back_neck_condition: <not_allowed | advised_against | no_restriction_stated | unknown>
-  motion_sickness: <advised_against | no_restriction_stated | unknown>
+  min_height_in: <int | null | unknown>
+  companion_below_in: <int | null | unknown>
+  max_height_in: <int | null | unknown>
+  pregnancy: <not_allowed | advised_against | no_restriction_stated | unknown>
+  high_blood_pressure: <same as pregnancy>
+  heart_condition: <same as pregnancy>
+  back_neck_condition: <same as pregnancy>
+  motion_sickness: <same as pregnancy>
+  other_listed: {<condition>: <not_allowed | advised_against>}
+  handheld_infants: <not_allowed | bench_only | no_restriction_stated | unknown>
   loose_items: <not_allowed | must_be_secured | no_restriction_stated | unknown>
-  hats: <not_allowed | must_be_secured | no_restriction_stated | unknown>
-  glasses: <not_allowed | must_be_secured | no_restriction_stated | unknown>
-  backpacks: <not_allowed | must_be_secured | no_restriction_stated | unknown>
+  hats: <same as loose_items>
+  glasses: <same as loose_items>
+  backpacks: <same as loose_items>
   footwear: <required | not_permitted | no_restriction_stated | unknown>
-  source_url: <official page or PDF>
-  source_version: <version printed on the document>
-  verified_on: <YYYY-MM-DD>
+  may_get_wet: <true | false | unknown>
+  sources:
+    - {type: guide, page: <printed page>, states: {<height field>: <int | null>}}
+    - {type: ride_page, url: <official page>, states: {...}}
+    - {type: official_app, ride: <ride name>, seen_on: <YYYY-MM-DD | empty>, states: {...}}
+    - {type: posted_sign, ride: <ride name>, seen_on: <YYYY-MM-DD | empty>, states: {...}}
+  conflicts:
+    - {field: <height field>, values: [{source: <source id>, value: <int | null>}, ...]}
+  verified_on: <YYYY-MM-DD | empty>
 ```
 
-Use the park's own strength of wording. "Not allowed" and "not recommended" are different values.
+- Heights are in inches, as printed. `null` means no source states such a limit.
+- When official sources disagree, store the stricter height (higher minimum or companion height,
+  lower maximum), list every value in `conflicts`, and show "Official sources disagree, check with
+  the park". No source wins by default.
+- "At least N, or with a companion" is a companion height, not a minimum.
+- A record with an empty `verified_on` is shown as unknown.
+- A park-wide rule fills in where a ride states nothing, and is labelled park-wide.
+- Use the park's own strength of wording. "Not allowed" and "not recommended" are different values.
 
 ## Guide logic, version 1
 
