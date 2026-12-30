@@ -10,6 +10,20 @@ Continuous collector and forecasting pipeline for theme park wait times in Orlan
 
 Wait times: [Powered by ThemeParks.wiki](https://www.themeparks.wiki/)
 
+## Set up Python
+
+Needs Python 3.13 (on a Mac: `brew install python@3.13`). Create the virtual environment once:
+
+```bash
+python3.13 -m venv venv
+```
+
+Then install the packages. Run this again when a requirements file changes:
+
+```bash
+source venv/bin/activate && python -m pip install -r requirements-dev.txt
+```
+
 ## Load the data
 
 The load reads every file under `data/raw_history/` and `data/raw/`. It is safe to re-run: rows
@@ -39,10 +53,11 @@ docker compose run --rm --build app python -m src.load_main
 
 ## Live waits
 
-SeaWorld Orlando waits, cached for 60 seconds. No database needed.
+SeaWorld Orlando waits, cached for 60 seconds. No database needed. Do [Set up Python](#set-up-python)
+first.
 
 ```bash
-source venv/bin/activate && python -m pip install -r requirements.txt && python -m uvicorn src.api:app --port 8000
+source venv/bin/activate && python -m uvicorn src.api:app --port 8000
 ```
 
 Then open <http://127.0.0.1:8000/api/parks/27d64dee-d85e-48dc-ad6d-8077445cd946/live>.
@@ -97,7 +112,7 @@ If the phone cannot connect:
 ## Tests
 
 ```bash
-python -m pytest -v
+source venv/bin/activate && python -m pytest -v
 ```
 
 Load tests need their own PostgreSQL database, whose name must end in `_test`: they drop its
