@@ -96,6 +96,8 @@ facts, not copied text. The file holds park-wide rules, park-wide notes and one 
   lower maximum), list every value in `conflicts`, and show "Official sources disagree, check with
   the park". No source wins by default.
 - "At least N, or with a companion" is a companion height, not a minimum.
+- A bare height label ("Height Requirement 36 in") on a website or in the app is not counted as a
+  value. Keep it as a note on its source.
 - A record with an empty `verified_on` is shown as unknown.
 - A park-wide rule fills in where a ride states nothing, and is labelled park-wide.
 - Use the park's own strength of wording. "Not allowed" and "not recommended" are different values.

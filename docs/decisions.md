@@ -66,8 +66,10 @@ stricter height is stored and all values are listed. Unverified records read as 
 **Why:** a rule copied into each ride would claim something no page says about that ride. Official
 pages disagree with each other, and the July 2026 guide is not always the stricter one.
 
-**Judgment call:** some ride pages print a bare "Minimum Height" label beside a sentence that
-allows a shorter child with a companion. The label is recorded as a note and not counted.
+**Bare labels:** some ride pages and the SeaWorld app show a height with no rule beside it, such
+as "Height Requirement 36 in", for rides that the guide lets a shorter child join with a companion.
+These labels are kept as notes on their source and not counted. So Elmo's Choo Choo Train has no
+hard minimum, only a companion height.
 
 **Open for phase 5:** ranges such as "between 38 and 41 inches" do not say how to treat a child of
 exactly 41 inches or in between whole inches. The printed number is stored.

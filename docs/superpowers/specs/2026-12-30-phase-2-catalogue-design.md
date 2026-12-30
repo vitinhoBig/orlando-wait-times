@@ -97,7 +97,6 @@ sources disagree, check with the park". No source wins by default.
 
 | Ride | Field | Values | Stored |
 |---|---|---|---|
-| Elmo's Choo Choo Train | minimum | guide and ride page: none; app: 36 | 36 |
 | Elmo's Choo Choo Train | companion below | guide and ride page text: 36; ride page "Accessibility": 42 | 42 |
 | Cookie Drop | companion below | guide and ride page text: 48; ride page "Accessibility": 42 | 48 |
 | Infinity Falls | maximum | guide and ride page: 77; app: 78 | 77 |
@@ -107,10 +106,10 @@ sources disagree, check with the park". No source wins by default.
 Pipeline's maximum (78) is stated by its ride page and the app. The guide says nothing about a
 maximum, which is silence rather than disagreement.
 
-**Judgment call:** the rides list prints a bare "48 in Min. Height" label for Sky Tower, and the
-Abby's, Slimey's, Cookie Drop and Elmo pages print similar labels beside "or with a companion".
-These are recorded as notes and not counted. Counting them would give a hard minimum of 42 (Abby's,
-Slimey's) or 48 (Cookie Drop, Sky Tower).
+**Bare labels are not counted** (decided 2026-12-30). The rides list, several ride pages and the
+SeaWorld app show a height with no rule beside it, for rides that a shorter child may join with a
+companion. These are kept as notes. For Elmo's Choo Choo Train the app shows only "Height
+Requirement 36 in" (seen 2026-12-30), so it has no hard minimum.
 
 ## Values to check: heights
 
@@ -121,7 +120,7 @@ number goes in `companion_below_in`. Check the ride page too.
 |---|---|---|---|---|---|---|---|
 | Abby's Flower Tower | 16 | /sesame-street/attractions/abbys-flower-tower | null | 42 | null | not_allowed | [ ] |
 | Cookie Drop | 16–17 | /sesame-street/attractions/cookie-drop | null | 48 ⚠ | null | not_allowed | [ ] |
-| Elmo's Choo Choo Train | 17 | /sesame-street/attractions/elmos-choo-choo-train | 36 ⚠ | 42 ⚠ | null | not_allowed | [ ] |
+| Elmo's Choo Choo Train | 17 | /sesame-street/attractions/elmos-choo-choo-train | null | 42 ⚠ | null | not_allowed | [ ] |
 | Expedition Odyssey Fire & Ice | 18 | /rides/expedition-odyssey-fire-ice | 39 | 48 | null | no_restriction_stated | [ ] |
 | Flamingo Paddle Boats | 23 | /rides/paddle-boats | null | 56 | null | not_allowed | [ ] |
 | Ice Breaker | 18–19 | /roller-coasters/ice-breaker | 48 | 54 | null | no_restriction_stated | [ ] |

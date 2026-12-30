@@ -52,8 +52,12 @@ The machine is a Mac: use BSD-compatible flags (`sed -i ''`, `cat -e`).
 
 ## Safety and privacy rules
 
-- Ride requirements come from the park's official guide. Each record stores `source_url` and
-  `verified_on`. If a value is unknown, store `unknown` and show "Check with the park".
+- Ride requirements come from official sources: the park's guide, the park website, the SeaWorld
+  app and signs posted at the ride. Every value traces to its source, and each record stores
+  `verified_on`.
+- When official sources disagree, the stricter value wins.
+- Unverified records read as unknown. If a value is unknown, store `unknown` and show "Check with
+  the park".
 - Never invent, infer or copy a requirement from a similar ride.
 - Never tell a user a ride is safe for them. Show what the park states and link to it.
 - Pregnancy, heart conditions, other health answers and GPS position stay on the device. Do not
