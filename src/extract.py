@@ -37,10 +37,10 @@ def _retry_after_seconds(response):
         return None
 
 
-def fetch_live(park_id, session, sleep=time.sleep):
+def fetch_live(park_id, session, sleep=time.sleep, max_attempts=MAX_ATTEMPTS):
     url = f"{BASE_URL}/entity/{park_id}/live"
 
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    for attempt in range(1, max_attempts + 1):
         try:
             response = session.get(
                 url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT_SECONDS
@@ -65,11 +65,11 @@ def fetch_live(park_id, session, sleep=time.sleep):
                 raise FetchError(f"park {park_id}: unexpected status code {response.status_code}")
 
             logger.warning(
-                "park %s attempt %d: HTTP %d, retrying in %ds",
+                "park %s attempt %d: HTTP %d, retry delay %ds",
                 park_id, attempt, response.status_code, wait,
             )
 
-        if attempt < MAX_ATTEMPTS:
+        if attempt < max_attempts:
             sleep(wait)
 
-    raise FetchError(f"park {park_id}: failed after {MAX_ATTEMPTS} attempts")
+    raise FetchError(f"park {park_id}: failed after {max_attempts} attempts")

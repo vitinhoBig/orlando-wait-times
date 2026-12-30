@@ -1,2 +1,5 @@
 -r requirements.txt
 pytest==9.1.1
+httpx2==2.18.4
+httpcore2==2.18.4
+truststore==0.10.5

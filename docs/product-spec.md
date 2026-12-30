@@ -94,7 +94,8 @@ Rules, not machine learning, so every suggestion can be explained.
 3. **Order** greedily from the user's position. Recompute when a ride changes status.
 4. **Explain**: "12 min wait, 4 min walk, matches thrill: high".
 
-If the last update is older than 15 minutes, say so and lower confidence.
+If our last successful check is older than 15 minutes, say so and lower confidence.
+`lastUpdated` is when a value last changed, not when it was checked.
 
 ## Definition of done for the MVP
 
@@ -108,6 +109,7 @@ If the last update is older than 15 minutes, say so and lower confidence.
 | # | Phase | Result |
 |---|---|---|
 | 1 | Data | Parse live and history responses into Postgres; weekly history sync |
+| 1b | Live waits | SeaWorld Orlando only, run locally: a FastAPI endpoint with live waits cached for 60 seconds, and one React page listing each ride with wait, status, update time and the ThemeParks.wiki link. No map, group form or deploy |
 | 2 | Catalogue | Measure how many rides have coordinates and height in the API, then curated requirements and validation tests |
 | 3 | Backend | Endpoints for rides, live waits, requirements and shows |
 | 4 | Web app | List, map with position, ride page, group form |

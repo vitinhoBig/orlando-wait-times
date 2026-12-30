@@ -37,6 +37,17 @@ Then load:
 docker compose run --rm --build app python -m src.load_main
 ```
 
+## Live waits API
+
+SeaWorld Orlando waits, cached for 60 seconds. No database needed.
+
+```bash
+source venv/bin/activate && python -m pip install -r requirements.txt && python -m uvicorn src.api:app --port 8000
+```
+
+Then open <http://127.0.0.1:8000/api/parks/27d64dee-d85e-48dc-ad6d-8077445cd946/live>.
+The API has no ride type, so `config/not_rides.yaml` lists the attractions to leave out.
+
 ## Tests
 
 ```bash

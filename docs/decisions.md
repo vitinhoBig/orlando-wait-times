@@ -39,3 +39,16 @@ had an earlier event to compare with. The cause is not known.
 
 **To revisit:** a record that the archive later removes stays in the database until the tables are
 rebuilt.
+
+## 003 — Freshness of live values (2026-12-29)
+
+**Decision:** warn that waits may be old only when our last successful fetch is over 15 minutes old.
+`lastUpdated` is shown as "changed", and never used for the warning.
+
+**Why:** `lastUpdated` is when the value last changed. The ThemeParks.wiki API page says so, and for
+all 17 SeaWorld rides that changed on 2026-12-28 it matched the last `/history` change to the second
+(one day, one park). In 29 days of SeaWorld history, during 74% of the operating time between two
+changes, the last change was over 15 minutes old. No usable "last checked" time was found in
+`/live` or `/history`.
+
+**Limit:** this cannot detect a feed that froze at ThemeParks.wiki or at the park.
