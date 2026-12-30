@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/
 CLAUDE.local.md
+
+web/node_modules/
+web/dist/

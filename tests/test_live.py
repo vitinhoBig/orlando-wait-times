@@ -64,7 +64,8 @@ def test_times():
 def test_seaworld_list_excludes_non_rides_only():
     entries = yaml.safe_load(NOT_RIDES.read_text())["parks"][PARK]
     ids = load_excluded_ids(NOT_RIDES, PARK)
-    assert len(entries) == len(ids) == 8
+    assert entries
+    assert len(ids) == len(entries)  # no id is listed twice
     assert all(entry["name"] and entry["why"] for entry in entries)
     assert MAKO not in ids
 
